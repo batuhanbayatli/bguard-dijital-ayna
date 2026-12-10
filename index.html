@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3b4bff">
+<title>bGuard Gizlilik Röntgeni</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4fb;--card:#fff;--ink:#0e1630;--mute:#5d6685;--line:#e1e5f2;--acc:#3b4bff;--o:#e5484d;--a:#e8970c;--n:#12a594;--sh:0 10px 34px rgba(14,22,48,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0f22;--card:#121a38;--ink:#eef0fb;--mute:#9aa4c7;--line:#222c52;--acc:#7b88ff;--o:#ff6b70;--a:#f5b043;--n:#2fd1bd;--sh:0 10px 34px rgba(0,0,0,.45)}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header .w{display:flex;align-items:center;gap:12px;height:62px}
+.logo{position:relative;width:40px;height:40px;border-radius:11px;background:var(--acc);display:grid;place-items:center;flex:none;overflow:hidden}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--card)}
+.logo.has svg{display:none}
+.brand{font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+.badge{margin-left:auto;font-size:.82rem;font-weight:600;color:var(--acc);border:1.5px solid var(--acc);border-radius:99px;padding:3px 12px;white-space:nowrap}
+.hero{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:44px 0 26px;overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--acc);box-shadow:0 0 28px 6px var(--acc);opacity:0;animation:scan 2.2s .3s ease-in-out 1}
+@keyframes scan{0%{top:0;opacity:.9}100%{top:100%;opacity:0}}
+h1{font-size:clamp(2rem,5.6vw,3.5rem);line-height:1.03;letter-spacing:-.025em;font-weight:800;margin:0 0 14px}
+.sub{color:var(--mute);max-width:56ch;margin:0 0 18px;font-size:1.05rem}
+.fpc{display:inline-flex;flex-direction:column;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px}
+.fpc small{opacity:.7;font-size:.8rem}.fpc b{font-size:1.25rem;letter-spacing:.06em}
+.ringw{position:relative;width:min(100%,300px);margin:0 auto;aspect-ratio:1}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:17;transition:stroke-dasharray 1.3s cubic-bezier(.2,.8,.2,1),stroke-dashoffset 1.3s cubic-bezier(.2,.8,.2,1)}
+.ring .bg{stroke:var(--line)}
+#g-o{stroke:var(--o)}#g-a{stroke:var(--a)}#g-n{stroke:var(--n)}
+.ctr{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ctr b{font-size:clamp(3rem,10vw,4.6rem);line-height:1;font-weight:800}.ctr span{color:var(--mute);font-size:.9rem;max-width:11ch;margin:4px auto 0}
+.id{background:var(--card);border-radius:16px;box-shadow:var(--sh);padding:18px;margin-bottom:22px}
+.id h2{margin:0 0 4px;font-size:1.1rem}.id p{margin:0 0 12px;color:var(--mute);font-size:.95rem}
+#story{display:flex;flex-wrap:wrap;gap:8px}
+#story span{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 12px;animation:in .5s both;animation-delay:calc(var(--k)*70ms)}
+#story small{display:block;color:var(--mute);font-size:.75rem}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:22px}
+.chip{font:inherit;color:inherit;text-align:left;background:var(--card);border:2px solid transparent;border-radius:14px;padding:12px 14px;cursor:pointer;box-shadow:var(--sh);transition:transform .2s,border-color .2s}
+.chip:hover{transform:translateY(-2px)}.chip[aria-pressed=true]{border-color:var(--acc)}
+.chip b{font-size:1.5rem;display:block;line-height:1.1}.chip span{font-weight:600}.chip small{display:block;color:var(--mute);font-size:.82rem;line-height:1.35;margin-top:2px}
+.chip.co b{color:var(--o)}.chip.ca b{color:var(--a)}.chip.cn b{color:var(--n)}
+.tools{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mute);font-size:.92rem}
+.tools button{font:inherit;font-weight:600;color:var(--acc);background:none;border:0;cursor:pointer;padding:6px}
+.mod{background:var(--card);border-radius:16px;box-shadow:var(--sh);margin-bottom:12px;animation:in .6s both;animation-delay:calc(var(--i)*90ms + .5s)}
+.mh{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:16px;cursor:pointer;border-radius:16px}
+.mh:focus-visible,.chip:focus-visible,.tools button:focus-visible,.go:focus-visible,footer a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ic{font-size:1.7rem;width:48px;height:48px;border-radius:13px;background:var(--bg);display:grid;place-items:center;flex:none}
+.mt{flex:1;min-width:0}.mt b{display:block;font-size:1.1rem}.mt small{color:var(--mute);display:block;line-height:1.35}
+.dots{display:flex;gap:5px}.dots i{font-style:normal;font-size:.78rem;font-weight:700;color:#fff;min-width:24px;text-align:center;border-radius:99px;padding:1px 7px}
+.do{background:var(--o)}.da{background:var(--a)}.dn{background:var(--n)}
+.chev{transition:transform .3s;color:var(--mute);font-size:1.2rem}.open .chev{transform:rotate(180deg)}
+.mb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}.open .mb{grid-template-rows:1fr}
+.mi{overflow:hidden;min-height:0}.mod:not(.open) .mi{visibility:hidden}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px;padding:2px 16px 8px}
+.it{border:1px solid var(--line);border-left:5px solid var(--o);border-radius:12px;padding:11px 13px;min-width:0}
+.it.a{border-left-color:var(--a)}.it.n{border-left-color:var(--n)}
+body[data-f=o] .it:not(.o),body[data-f=a] .it:not(.a),body[data-f=n] .it:not(.n){display:none}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.k{font-weight:700}.pill{font-size:.74rem;font-weight:600;white-space:nowrap;color:var(--o)}.a .pill{color:var(--a)}.n .pill{color:var(--n)}
+.v{margin:3px 0;word-break:break-word;font-size:1.02rem}
+.it .w{margin:0;color:var(--mute);font-size:.88rem;line-height:1.4}
+.go{font:inherit;font-weight:600;background:var(--acc);color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;margin-top:6px;display:block}
+.tip{margin:6px 16px 16px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:.92rem}
+footer{margin:36px 0 0;padding:26px 0 calc(34px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--mute);font-size:.92rem}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a{color:var(--acc);font-weight:600}footer b{color:var(--ink)}
+#fix{margin:38px 0 0}#fix h2{font-size:1.5rem;margin:0 0 4px}#fix>p{color:var(--mute);margin:0 0 8px}
+.meter{height:16px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0 6px}.meter i{display:block;height:100%;width:0;border-radius:99px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.sc{font-weight:800;font-size:1.15rem;margin-bottom:16px}.sc small{font-weight:400;color:var(--mute);display:block;font-size:.84rem;margin-top:2px}
+.fc{background:var(--card);border-radius:14px;box-shadow:var(--sh);margin-bottom:10px;border-left:5px solid var(--a)}.fc.s1{border-left-color:var(--o)}.fc.s3{border-left-color:var(--n)}
+.fc summary{cursor:pointer;padding:13px 16px;list-style:none;display:flex;gap:10px;align-items:center;font-weight:700}.fc summary::-webkit-details-marker{display:none}
+.fc summary small{margin-left:auto;font-weight:600;color:var(--mute);white-space:nowrap}.fc summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:12px}
+.fc .fb{padding:0 16px 14px;color:var(--mute)}.fc .fb p{margin:0 0 6px}.fc ol{margin:0;padding-left:20px;color:var(--ink)}.fc li{margin:3px 0}
+.promise{display:flex;gap:14px;background:var(--card);border-left:5px solid var(--n);border-radius:14px;box-shadow:var(--sh);padding:16px 18px;margin-bottom:22px}
+.promise>span{font-size:1.8rem;line-height:1}.promise small{display:block;color:var(--mute);margin-top:6px;font-size:.84rem;line-height:1.45}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:28px}.badge{font-size:.72rem;padding:2px 9px}.dots{display:none}.items{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- şık arayüz ---- */
+:root{--bg:#eef1f8;--glow:rgba(59,75,255,.4);--r:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#080d1f}}
+header{background:color-mix(in srgb,var(--card) 78%,transparent)}
+.logo{box-shadow:0 6px 18px var(--glow)}.badge{background:color-mix(in srgb,var(--acc) 10%,transparent);border-color:transparent}
+.band{position:relative;overflow:hidden;padding-bottom:56px;background-color:#0a1030;color:#fff;background-image:radial-gradient(circle at 80% 42%,rgba(59,75,255,.5),transparent 45%),radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:auto,24px 24px}
+.band .hero{padding:50px 0 10px}.band h1{color:#fff}.band .sub{color:#b4bee3}
+.band .fpc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff}
+.band .ring .bg{stroke:rgba(255,255,255,.14)}.band .ctr b{color:#fff}.band .ctr span{color:#aab4d8}
+.band .go{background:#fff;color:#0a1030}.band .hero::after{background:#8c97ff;box-shadow:0 0 30px 8px #6b78ff}
+.promise{margin-top:-32px;position:relative;z-index:1;border:1px solid var(--line)}
+.id{border:1px solid var(--line);box-shadow:none;border-radius:var(--r)}
+#story span{background:var(--card);border-radius:12px}
+.chips{gap:12px}.chip{border:1px solid var(--line);box-shadow:none;border-radius:var(--r)}.chip:hover{box-shadow:var(--sh)}
+.chip[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.mod{border:1px solid var(--line);border-top:3px solid var(--mc,var(--acc));box-shadow:none;border-radius:var(--r);transition:box-shadow .3s}.mod.open,.mod:hover{box-shadow:var(--sh)}
+.ic{background:color-mix(in srgb,var(--mc,var(--acc)) 15%,var(--card));border-radius:14px}
+.it{border:1px solid var(--line);border-left:4px solid var(--o);background:color-mix(in srgb,var(--bg) 55%,var(--card));border-radius:14px;transition:transform .2s}
+.it.a{border-left-color:var(--a)}.it.n{border-left-color:var(--n)}.it:hover{transform:translateY(-1px)}
+.k{font-size:.86rem;color:var(--mute)}.v{font-weight:700;font-size:1.05rem}
+.pill{padding:2px 9px;border-radius:99px;background:color-mix(in srgb,currentColor 13%,transparent)}
+.tip{border:1px dashed var(--line);background:transparent}
+#fix,.legal{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--sh)}
+.fc{box-shadow:none;border:1px solid var(--line);border-left-width:5px;background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+.exnote{font-size:.88rem;color:var(--mute);background:var(--bg);border-radius:10px;padding:8px 12px;margin:0 0 14px}.exnote a{color:var(--acc);font-weight:600}
+.legal{margin:30px 0 0;box-shadow:none}.legal h2{font-size:1.3rem;margin:0 0 4px}.legal>p{color:var(--mute);margin:0 0 14px}
+.legal ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}.legal li{display:grid;grid-template-columns:30px 1fr;font-size:.93rem;line-height:1.5}
+.legal li i{font-style:normal}.legal li span{display:block;color:var(--mute)}
+footer{border-top:0}
+@media(max-width:760px){.band .hero{padding-top:30px}.promise{margin-top:-24px}#fix,.legal{padding:18px}}
+</style>
+</head>
+<body data-f="all">
+<header><div class="w">
+<div class="logo" id="logo"><img src="logo.png" alt="bGuard logo" onload="this.parentNode.classList.add('has')" onerror="this.style.display='none'">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.1 8.2 7.5 10 4.4-1.8 7.5-5.4 7.5-10v-6z"/><path d="m8.8 12 2.4 2.4 4.2-4.6" stroke-linecap="round"/></svg></div>
+<span class="brand">bGuard</span><span class="badge">bGuard Uygulamasıdır</span>
+</div></header>
+
+<div class="band"><div class="w">
+<section class="hero">
+<div>
+<h1>Şu an internette senin hakkında neler görünüyor?</h1>
+<p class="sub">Bu sayfaya girer girmez, sana hiçbir şey sormadan toplanabilen her bilgiyi aşağıda sade bir dille görüyorsun. Her web sitesi aynısını yapabilir. Biz sadece gösteriyoruz.</p>
+<div class="fpc"><small>Parmak izi kimliğin (çerezleri silsen de değişmez)</small><b id="fpid">…</b></div>
+<a class="go" href="#fix" style="display:inline-block;margin-top:14px;text-decoration:none">🛠️ Önlem rehberine git</a>
+</div>
+<div class="ringw"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="bg" cx="100" cy="100" r="80"/><circle id="g-o" cx="100" cy="100" r="80"/><circle id="g-a" cx="100" cy="100" r="80"/><circle id="g-n" cx="100" cy="100" r="80"/></svg>
+<div class="ctr" aria-live="polite"><b id="num">0</b><span>veri sormadan okundu</span></div></div>
+</section>
+
+</div></div>
+<main class="w">
+<section class="promise" role="note"><span>🔒</span><div><b>Gizlilik sözümüz:</b> Burada gösterilen hiçbir bilgiyi paylaşmıyoruz, kaydetmiyoruz, kimseye göndermiyoruz. Hepsi sadece senin tarayıcında hesaplanır ve sadece sana gösterilir. Bunlar senin bilgilerin.
+<small>Şeffaflık notu: bGuard'ın bir sunucusu yoktur, hiçbir veri toplanmaz. Yalnızca IP konumu ve reklam engelleyici testi için tarayıcın kısa istekler atar (ipapi.co, ipwho.is, Google'ın reklam ve analiz adresleri). Bu servisler, her sitede olduğu gibi IP adresini görür.</small></div></section>
+
+<section class="id"><h2>🪪 Seni böyle tanıyorlar</h2><p>Bir site bu kısa kimlik kartını anında çıkarabilir.</p><div id="story"></div></section>
+
+<div class="chips" role="group" aria-label="Filtre">
+<button class="chip" data-f="all" aria-pressed="true"><b id="n-all">0</b><span>Hepsi</span><small>Toplam kontrol edilen bilgi</small></button>
+<button class="chip co" data-f="o" aria-pressed="false"><b id="n-o">0</b><span>👁 Sormadan görülür</span><small>Her web sitesi, izin istemeden okuyabilir</small></button>
+<button class="chip ca" data-f="a" aria-pressed="false"><b id="n-a">0</b><span>🔑 İzinle görülür</span><small>Sadece sen "İzin ver" dersen açılır</small></button>
+<button class="chip cn" data-f="n" aria-pressed="false"><b id="n-n">0</b><span>🛡 Korunuyor</span><small>Tarayıcı bunu sitelere vermez</small></button>
+</div>
+
+<div class="tools"><span>Bir başlığa dokun, ayrıntıları gör</span><button id="all">Hepsini aç</button></div>
+<div id="mods"></div>
+<section id="fix" aria-live="polite"><h2>🛠️ Önlem rehberi</h2><p>Testler bitince sana özel önlemler burada hazır olacak…</p></section>
+
+<section class="legal" id="legal"><h2>⚖️ Sorumluluk reddi beyanı</h2><p>Bu aracı kullanmadan önce lütfen aşağıdakileri oku.</p>
+<ul>
+<li><i>📘</i><div><b>Sadece bilgilendirme amaçlıdır</b><span>bGuard Gizlilik Röntgeni, farkındalık ve eğitim için hazırlanmıştır. Profesyonel güvenlik, hukuk ya da teknik danışmanlık yerine geçmez.</span></div></li>
+<li><i>🎯</i><div><b>Sonuçlar kesin değildir</b><span>Gösterilenler tarayıcının verdiği bilgilere dayanır; eksik, yaklaşık ya da hatalı olabilir. IP konumu bir tahmindir, engelleyici ve eklenti testleri kesin sonuç vermez, "takip edilebilirlik" puanı eğitici bir göstergedir.</span></div></li>
+<li><i>🏷️</i><div><b>Adı geçen ürünler tavsiye değildir</b><span>Önlem rehberindeki tarayıcı, eklenti, uygulama ve hizmet adları sadece örnektir. Reklam ya da tavsiye içermez; bGuard ve geliştiricisi bu ürünlerle bağlantılı değildir. Bir şey kurmadan önce kendi araştırmanı yap, yalnızca resmi mağaza ve sitelerden indir, geliştiriciyi, yorumları ve istenen izinleri kontrol et.</span></div></li>
+<li><i>🔧</i><div><b>Ayarlar sana göre değişebilir</b><span>Önerilen ayarlar cihaz, sistem ve sürüme göre farklı olabilir, bazı sitelerin çalışmasını bozabilir. Uygulamadan önce kendi sorumluluğunda değerlendir.</span></div></li>
+<li><i>🔒</i><div><b>Verilerin ne olur?</b><span>Gösterilen bilgiler paylaşılmaz ve kaydedilmez; sadece tarayıcında hesaplanır. Yalnızca IP konumu ve reklam engelleyici testi için üçüncü taraf servislere istek atılır, bu servislerin kendi gizlilik politikaları geçerlidir.</span></div></li>
+<li><i>🚫</i><div><b>İzinsiz kullanma</b><span>Buradaki demolar sadece kendi tarayıcında denemen içindir. Benzer tekniklerin başkalarına karşı izinsiz kullanılması yasa dışı olabilir.</span></div></li>
+<li><i>🛡️</i><div><b>Sorumluluğun sınırı</b><span>Araç "olduğu gibi" sunulur. Aracın kullanımından ya da önerilerin uygulanmasından doğabilecek doğrudan veya dolaylı zararlardan (veri kaybı, hizmet kesintisi, güvenlik olayı vb.) bGuard ve geliştiricisi Batuhan Bayatlı, yasaların izin verdiği ölçüde sorumlu tutulamaz.</span></div></li>
+</ul></section>
+</main>
+
+<footer><div class="w">
+<div><b>bGuard Gizlilik Röntgeni</b>, bir bGuard Uygulamasıdır.<br>Gösterilen bilgiler paylaşılmaz ve kaydedilmez; sadece senin tarayıcında hesaplanır ve sana gösterilir. IP konumu ve reklam engelleyici testi için kısa istekler atılır.</div>
+<div>Geliştirici: <b>Batuhan Bayatlı</b> · <a href="https://www.linkedin.com/in/batuhanbayatl%C4%B1" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="#legal">Sorumluluk reddi</a></div>
+</div></footer>
+
+<script>
+const $=q=>document.querySelector(q),n=navigator,s=screen,ua=n.userAgent;
+const cnt={o:0,a:0,n:0},LV={o:['Sormadan görülür','👁'],a:['İzinle görülür','🔑'],n:['Korunuyor','🛡']},fpP=[];
+function hash(t){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);
+return(4294967296*(2097151&b)+(a>>>0)).toString(16).toUpperCase().padStart(14,'0')}
+let FP='';function fp(x){fpP.push(String(x));FP=hash(fpP.join('|')).slice(0,12).replace(/(.{4})/g,'$1-').slice(0,-1);$('#fpid').textContent=FP}
+
+// ---- Modüller (her biri bağımsız) ----
+const M=[
+['net','🌐','İnternet adresin','Seni internette tanıtan adres ve nereden bağlandığın.','VPN kullanırsan IP\'n ve tahmini konumun değişir.'],
+['dev','💻','Cihazın','Telefon mu bilgisayar mı, hangi sistem, ne kadar güçlü.','Tarayıcını güncel tut. Eski sürümler daha kolay tanınır ve saldırıya açıktır.'],
+['scr','🖥️','Ekran ve kullanım şeklin','Ekranın nasıl, nasıl kullandığın.','Pencereyi tam ekran yapmak ya da yeniden boyutlamak bu değerleri değiştirir.'],
+['gfx','🎨','Donanım parmak izi','Cihazının çizim ve ses farkları. İsimsiz ama neredeyse benzersiz.','Firefox ve Brave bu verileri karıştırarak parmak izini zayıflatır.'],
+['loc','🌍','Dil ve saat','Hangi dilleri konuştuğun ve saat diliniz.','Siteler dilini ve saatini birleştirip ülkeni bile tahmin eder.'],
+['set','⚙️','Tarayıcı ayarların','Ayarların ve nereden geldiğin.','Üçüncü taraf çerezleri kapat, "Takip etme" sinyalini aç.'],
+['risk','😱','Korkutucu ama gerçek','Sitelerin yapabildiği, çoğu kişinin bilmediği şeyler. Canlı dene. Hiçbir şey kaydedilmez ya da gönderilmez.','Bilmediğin sitelerde otomatik doldurmayı kapat, bilgi girmeden önce adresi kontrol et.'],
+['blk','🧩','Engelleyiciler ve eklentiler','Reklam/izleyici engelleyici kullanıyor musun, tarayıcında hangi izler var.','Engelleyiciler reklamları ve takip kodlarını keser, ama kullanmak da seni az da olsa ayırt edilir kılar.'],
+['cap','🧬','Tarayıcının yetenekleri','Hangi teknolojileri desteklediği. Sürümünü ve sistemini ele verir.','Tarayıcını güncel tut. Eski sürümler hem tanınır hem de açık verir.'],
+['live','🖱️','Canlı davranışın','Sayfada o an ne yaptığın.','Bir sayfada yazdıkların, gönder demeden bile okunabilir. Şifre girerken dikkat et.'],
+['ask','🔑','İzin verirsen görülenler','Sormadan görülmez, ama "İzin ver"e basarsan açılır.','Bilmediğin sitelerde konum, kamera ve bildirim izinlerini reddet.'],
+['safe','🛡️','Görülemeyenler','Tarayıcının sitelerden sakladığı şeyler. İyi haber!','Bunları yine de kötü amaçlı yazılımlar ve uygulamalar okuyabilir. Sadece güvendiğin yerden indir.']];
+const mods={};
+M.forEach(([id,ic,t,d,tip],i)=>{const sec=document.createElement('section');sec.className='mod';sec.style.setProperty('--i',i);
+sec.innerHTML='<button class="mh" aria-expanded="false"><span class="ic"></span><span class="mt"><b></b><small></small></span><span class="dots"></span><span class="chev">⌄</span></button><div class="mb"><div class="mi"><div class="items"></div><p class="tip"></p></div></div>';
+const q=x=>sec.querySelector(x);q('.ic').textContent=ic;q('b').textContent=t;q('small').textContent=d;q('.tip').textContent='💡 '+tip;
+sec.style.setProperty('--mc',({net:'#3b4bff',dev:'#6d5bff',scr:'#0aa5c2',gfx:'#a24bd6',loc:'#12a594',set:'#64748b',risk:'#e5484d',blk:'#e8970c',cap:'#2f9e44',live:'#d6409f',ask:'#f0701a',safe:'#12a594'})[id]);mods[id]={sec,items:q('.items'),dots:q('.dots'),c:{o:0,a:0,n:0}};q('.mh').onclick=()=>setOpen(id,!sec.classList.contains('open'));$('#mods').appendChild(sec)});
+function setOpen(id,o){const m=mods[id];m.sec.classList.toggle('open',o);m.sec.querySelector('.mh').setAttribute('aria-expanded',o)}
+setOpen('net',true);
+let allOpen=false;$('#all').onclick=e=>{allOpen=!allOpen;for(const id in mods)setOpen(id,allOpen);e.target.textContent=allOpen?'Hepsini kapat':'Hepsini aç'};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));const f=c.dataset.f;document.body.dataset.f=f;
+for(const id in mods){const m=mods[id],has=f==='all'||m.c[f]>0;m.sec.hidden=!has;if(f!=='all')setOpen(id,has)}});
+
+function add(m,label,val,l,why){const M_=mods[m],it=document.createElement('div');it.className='it '+l;
+it.innerHTML='<div class="top"><span class="k"></span><span class="pill"></span></div><div class="v"></div><p class="w"></p>';
+const[k,p]=it.firstChild.children,v=it.children[1];k.textContent=label;p.textContent=LV[l][1]+' '+LV[l][0];v.textContent=val;it.lastChild.textContent=why;
+M_.items.appendChild(it);M_.c[l]++;cnt[l]++;
+M_.dots.innerHTML=['o','a','n'].filter(x=>M_.c[x]).map(x=>`<i class="d${x}">${M_.c[x]}</i>`).join('');stats();return{set:t=>{v.textContent=t},el:v}}
+
+let shown=0,raf=0;
+function stats(){const T=cnt.o+cnt.a+cnt.n,C=502.65;let st=0;
+['o','a','n'].forEach(x=>{const l=cnt[x]/T*C,r=$('#g-'+x);r.style.strokeDasharray=Math.max(l-3,0)+' '+C;r.style.strokeDashoffset=-st;st+=l;$('#n-'+x).textContent=cnt[x]});
+$('#n-all').textContent=T;if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){shown+=(cnt.o-shown)*.12;if(Math.abs(cnt.o-shown)<.4){shown=cnt.o;raf=0}else raf=requestAnimationFrame(tick);$('#num').textContent=Math.round(shown)}
+
+// ---- Kimlik kartı ----
+const OS=/Windows/.test(ua)?'Windows':/Android/.test(ua)?'Android':/iPhone|iPad|iPod/.test(ua)?'iOS':/Mac OS X/.test(ua)?'macOS':/CrOS/.test(ua)?'ChromeOS':/Linux/.test(ua)?'Linux':'Bilinmiyor';
+const BR=/Edg\//.test(ua)?'Edge':/OPR\//.test(ua)?'Opera':/Firefox\//.test(ua)?'Firefox':/Chrome\//.test(ua)?'Chrome':/Safari\//.test(ua)?'Safari':'Bilinmiyor';
+const BV=(ua.match(/(Edg|OPR|Firefox|Chrome|Version)\/(\d+)/)||[])[2]||'';
+const DEV=/iPad|Tablet/.test(ua)?'Tablet':/Mobi|iPhone/.test(ua)?'Telefon':'Bilgisayar';
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;let city='';
+function story(){const p=[['Konum',city||'bulunuyor…'],['Cihaz',OS+' '+DEV],['Tarayıcı',BR+' '+BV],['Dil',n.language],['Saat dilimi',tz],['Ekran',s.width+'×'+s.height]];
+$('#story').replaceChildren(...p.map(([a,b],i)=>{const e=document.createElement('span');e.style.setProperty('--k',i);const sm=document.createElement('small');sm.textContent=a;e.append(sm,b);return e}))}
+story();
+
+// ---- İnternet ----
+const ip=add('net','IP adresin','okunuyor…','o','İnternetteki "ev adresin". Her siteye bağlanırken kendiliğinden gider.');
+const lc=add('net','Tahmini konum','okunuyor…','o','IP\'den bulunan şehir. Ev adresin değil, genelde internet şirketinin bölgesi.');
+const isp=add('net','İnternet sağlayıcın','okunuyor…','o','Hangi şirketin hattını kullandığın.');
+const vpn=add('net','VPN işareti','okunuyor…','o','IP konumu ile cihaz saatin uyuşmuyorsa VPN kullandığın anlaşılır.');
+const rtc=add('net','Modemdeki özel adresin','taranıyor…','o','Evin içindeki cihaz numaran. Yeni tarayıcılar bunu rastgele bir adla gizler.');
+const c=n.connection;if(c)add('net','Bağlantı kalitesi',(c.effectiveType||'?')+' · '+(c.downlink||'?')+' Mbps · gecikme '+(c.rtt||'?')+' ms','o','Hızın ve ağın türü. Mobil veri mi Wi-Fi mi sezdirir.');
+add('net','İnternete bağlı mısın?',n.onLine?'Evet':'Hayır','o','Bağlantın o an açık mı.');
+fetch('https://ipapi.co/json/').then(r=>r.json()).then(d=>{if(d.error)throw 0;return d}).catch(()=>fetch('https://ipwho.is/').then(r=>r.json()).then(d=>({ip:d.ip,city:d.city,region:d.region,country_name:d.country,postal:d.postal,latitude:d.latitude,longitude:d.longitude,org:d.connection&&d.connection.isp,timezone:d.timezone&&d.timezone.id})))
+.then(d=>{city=d.city||'';ip.set(d.ip||'?');lc.set([d.city,d.region,d.country_name].filter(Boolean).join(', ')+' · '+d.latitude+', '+d.longitude);isp.set(d.org||'?');
+vpn.set(d.timezone&&d.timezone!==tz?'Olabilir (IP: '+d.timezone+', cihaz: '+tz+')':'Görünmüyor (saatler uyumlu)');story()})
+.catch(()=>{[ip,lc,isp,vpn].forEach(x=>x.set('Alınamadı (reklam engelleyici ya da internet yok)'));story()});
+(async()=>{try{const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});pc.createDataChannel('');const a=new Set();
+pc.onicecandidate=e=>{if(e.candidate){const x=e.candidate.candidate.split(' ')[4];if(x)a.add(x)}};await pc.setLocalDescription(await pc.createOffer());
+setTimeout(()=>{rtc.set(a.size?[...a].join(', '):'Bulunamadı ya da engelli');pc.close()},2500)}catch(e){rtc.set('Kapalı')}})();
+
+// ---- Cihaz ----
+add('dev','Cihaz türü',DEV,'o','Telefon, tablet ya da bilgisayar.');
+const os=add('dev','İşletim sistemi',OS,'o','Windows, macOS, Linux, Android ya da iOS.');fp(OS);
+add('dev','Tarayıcı',BR+' '+BV,'o','Hangi tarayıcı ve kaçıncı sürüm.');fp(BR+BV);
+add('dev','Tarayıcının kimlik cümlesi',ua,'o','Tarayıcının kendini tanıttığı uzun yazı. Her siteye otomatik gider.');fp(ua);
+add('dev','İşlemci çekirdeği',String(n.hardwareConcurrency||'?'),'o','Bilgisayarın ne kadar güçlü olduğuna dair ipucu.');fp(n.hardwareConcurrency);
+add('dev','RAM (yaklaşık)',n.deviceMemory?'en az '+n.deviceMemory+' GB':'Tarayıcı söylemiyor','o','Bellek miktarı, yuvarlanmış olarak.');fp(n.deviceMemory);
+const um=add('dev','Ayrıntılı model','okunuyor…','o','İşletim sistemi sürümü, işlemci mimarisi, bazen telefon modeli.');
+n.userAgentData?n.userAgentData.getHighEntropyValues(['architecture','bitness','model','platformVersion','fullVersionList']).then(h=>{um.set((h.platformVersion?'Sürüm '+h.platformVersion+' · ':'')+(h.architecture||'')+(h.bitness?'-'+h.bitness+' bit':'')+(h.model?' · '+h.model:''));fp(JSON.stringify(h))}).catch(()=>um.set('Engellendi')):um.set('Bu tarayıcı vermiyor');
+const bt=add('dev','Pil durumu','okunuyor…','o','Bazı tarayıcılar pil yüzdeni ve şarjda olup olmadığını söyler.');
+n.getBattery?n.getBattery().then(b=>bt.set('%'+Math.round(b.level*100)+(b.charging?' · şarjda':' · şarjda değil'))).catch(()=>bt.set('Engellendi')):bt.set('Bu tarayıcı vermiyor');
+add('dev','Dokunmatik ekran',n.maxTouchPoints?n.maxTouchPoints+' dokunuşa kadar':'Yok','o','Aynı anda kaç parmakla dokunabildiğin.');
+const md=add('dev','Bağlı kamera ve mikrofon','okunuyor…','o','Sayıları görünür. İsimleri ve görüntüleri izinsiz görünmez.');
+n.mediaDevices&&n.mediaDevices.enumerateDevices?n.mediaDevices.enumerateDevices().then(d=>{const k={};d.forEach(x=>k[x.kind]=(k[x.kind]||0)+1);md.set('Kamera '+(k.videoinput||0)+' · mikrofon '+(k.audioinput||0)+' · hoparlör '+(k.audiooutput||0))}).catch(()=>md.set('?')):md.set('?');
+const sg=add('dev','Depolama alanı','okunuyor…','o','Sitenin ne kadar veri saklayabileceği. Disk boşluğuna dair ipucu verir.');
+n.storage&&n.storage.estimate?n.storage.estimate().then(e=>sg.set('Site başına yaklaşık '+Math.round(e.quota/1e9)+' GB')).catch(()=>sg.set('?')):sg.set('?');
+
+// ---- Ekran ----
+add('scr','Tarayıcının gördüğü ekran',s.width+' × '+s.height,'o','Windows/telefon ölçeklendirmesinden sonraki değer. Ayarlardaki %125 gibi bir ölçek bunu küçültür.');
+add('scr','Gerçek çözünürlük (hesaplanan)',Math.round(s.width*devicePixelRatio)+' × '+Math.round(s.height*devicePixelRatio),'o','Siteler görünen değeri ölçekle çarparak gerçek çözünürlüğünü bulabilir. Ölçek ayarın bile bir parmak izi parçasıdır.');
+add('scr','Pencere boyutu',innerWidth+' × '+innerHeight,'o','Tarayıcı penceresinin o anki ölçüsü.');
+add('scr','Netlik (piksel oranı)',devicePixelRatio+'x · '+s.colorDepth+' bit renk','o','Ekranın ne kadar keskin olduğu.');fp(s.width+'x'+s.height+'x'+devicePixelRatio);
+add('scr','Ekran yönü',(s.orientation&&s.orientation.type)||'?','o','Yatay mı dikey mi.');
+add('scr','Birden fazla ekran',s.isExtended===undefined?'Tarayıcı söylemiyor':s.isExtended?'Evet, ikinci ekran var':'Hayır','o','İkinci monitörün olup olmadığı.');
+add('scr','Nasıl işaret ediyorsun',matchMedia('(pointer:coarse)').matches?'Parmakla dokunarak':'Fare ya da dokunmatik yüzey','o','Telefon mu bilgisayar mı olduğunu doğrular.');
+add('scr','Karanlık mod',matchMedia('(prefers-color-scheme:dark)').matches?'Açık':'Kapalı','o','Sistem temanı siteler görebilir.');
+add('scr','Animasyonları azalt',matchMedia('(prefers-reduced-motion:reduce)').matches?'Açık':'Kapalı','o','Erişilebilirlik ayarların bile okunur.');
+
+// ---- Donanım parmak izi ----
+try{const cv=document.createElement('canvas'),gl=cv.getContext('webgl'),ex=gl.getExtension('WEBGL_debug_renderer_info');
+const g=ex?gl.getParameter(ex.UNMASKED_VENDOR_WEBGL)+' / '+gl.getParameter(ex.UNMASKED_RENDERER_WEBGL):'Gizli';
+add('gfx','Ekran kartı',g,'o','Bilgisayarındaki grafik işlemcinin modeli.');fp(g);
+const ws=gl.getParameter(gl.MAX_TEXTURE_SIZE)+' · '+(gl.getSupportedExtensions()||[]).length+' uzantı';add('gfx','Grafik yetenekleri',ws,'o','Kartının neleri yapabildiği. Modele özgüdür.');fp(ws)}catch(e){add('gfx','Ekran kartı','Okunamadı','o','Grafik bilgisi alınamadı.')}
+try{const c2=document.createElement('canvas');c2.width=240;c2.height=60;const x=c2.getContext('2d');x.textBaseline='top';x.font='16px Arial';x.fillStyle='#f60';x.fillRect(10,5,100,30);x.fillStyle='#069';x.fillText('bGuard 🔍 äöü',4,18);x.arc(150,30,20,0,6.3);x.stroke();
+const h=hash(c2.toDataURL());add('gfx','Çizim parmak izi',h,'o','Görünmez bir resim çizdirip piksellerinin özetini alıyorlar. Her cihaz çok az farklı çizer.');fp(h)}catch(e){}
+const au=add('gfx','Ses parmak izi','hesaplanıyor…','o','Sessiz bir ses üretip sonucunu ölçüyorlar. Donanımına göre değişir.');
+(async()=>{try{const C=new OfflineAudioContext(1,5000,44100),o=C.createOscillator();o.type='triangle';o.frequency.value=1e4;const k=C.createDynamicsCompressor();o.connect(k);k.connect(C.destination);o.start();
+const d=(await C.startRendering()).getChannelData(0);let t=0;for(let i=4500;i<5000;i++)t+=Math.abs(d[i]);au.set(hash(String(t)));fp(t)}catch(e){au.set('Okunamadı')}})();
+(function(){const B=['monospace','serif','sans-serif'],T=['Arial','Calibri','Cambria','Comic Sans MS','Consolas','Courier New','Georgia','Helvetica','Impact','Segoe UI','Tahoma','Times New Roman','Trebuchet MS','Verdana','Menlo','Monaco','SF Pro Text','Roboto','Ubuntu','Noto Sans','Lucida Console','Palatino Linotype','Garamond','Futura','Gill Sans','Candara','Rockwell','Century Gothic','Bahnschrift','Cantarell'];
+const sp=document.createElement('span');sp.textContent='mmmmmmmmmmlli1WQ';sp.style.cssText='position:absolute;left:-9999px;font-size:72px';document.body.appendChild(sp);
+const w={};B.forEach(b=>{sp.style.fontFamily=b;w[b]=sp.offsetWidth});
+const f=T.filter(x=>B.some(b=>{sp.style.fontFamily="'"+x+"',"+b;return sp.offsetWidth!==w[b]}));sp.remove();
+add('gfx','Yüklü yazı tipleri ('+f.length+'/'+T.length+')',f.join(', ')||'Hiçbiri','o','Hangi fontların yüklü olduğu seni ele verir. Ben sadece 30 tanesine baktım.');fp(f.join())})();
+const vr=add('gfx','Konuşma sesleri','okunuyor…','o','Cihazındaki sesli okuma dilleri. Sisteme göre değişir.');
+function vc(){const v=speechSynthesis.getVoices();if(v.length){vr.set(v.length+' ses yüklü');fp('v'+v.length)}}
+try{speechSynthesis.onvoiceschanged=vc;vc();setTimeout(()=>{if(vr.el.textContent==='okunuyor…')vr.set('Okunamadı')},1500)}catch(e){vr.set('Yok')}
+add('gfx','Yeni nesil grafik (WebGPU)',n.gpu?'Destekliyor':'Desteklemiyor','o','Cihazının ve tarayıcının yeni teknolojilere uyumu.');
+
+// ---- Dil ve saat ----
+add('loc','Dil listen',(n.languages||[n.language]).join(', '),'o','Hangi dilleri tercih ettiğin.');fp((n.languages||[]).join());
+add('loc','Saat dilimi',tz,'o','IP\'n gizli olsa bile hangi bölgede olduğunu ele verir.');fp(tz);
+add('loc','Yerel saatin',new Date().toString(),'o','Cihazının saati ve UTC farkı.');
+add('loc','Sayı ve tarih yazımı',new Intl.NumberFormat().format(1234567.89)+' · '+new Intl.DateTimeFormat().format(new Date()),'o','Bölge ayarın bu yazımdan anlaşılır.');
+
+// ---- Ayarlar ----
+add('set','Çerezler',n.cookieEnabled?'Açık':'Kapalı','o','Siteler seni hatırlamak için küçük dosyalar bırakabilir.');
+add('set','"Takip etme" sinyali',n.doNotTrack==='1'?'Açık':'Ayarlanmamış','o','Sitelere "izleme" dersin ama uymak zorunda değiller.');
+add('set','Otomasyon (bot) işareti',n.webdriver?'Evet':'Hayır','o','Bir insan mı program mı kullanıyor, anlaşılır.');
+add('set','PDF görüntüleyici ve eklentiler',(n.pdfViewerEnabled?'PDF var':'PDF yok')+' · '+(n.plugins?n.plugins.length:0)+' eklenti','o','Tarayıcına kurulu eklentiler parmak izini güçlendirir.');
+add('set','Seni getiren sayfa',document.referrer||'Doğrudan girdin','o','Bu sayfaya hangi siteden geldiğin.');
+add('set','Sayfa adresi',location.href,'o','Adresin içindeki reklam kodları (utm) hangi reklamdan geldiğini gösterir.');
+add('set','Gezinti adımları',history.length+' adım','o','Gerçek geçmişini göremezler, sadece bu sekmedeki adım sayısını.');
+
+// ---- Canlı ----
+const ms=add('live','Fare konumu','Fareni oynat…','o','Fare ya da parmağının ekranda nerede olduğu.');addEventListener('pointermove',e=>ms.set(e.clientX+', '+e.clientY));
+const sc=add('live','Kaydırma','Başlangıç','o','Sayfayı ne kadar okuduğun.');addEventListener('scroll',()=>sc.set('Sayfanın %'+Math.round(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+'\'i'));
+let ky=0;const kr=add('live','Tuş vuruşları','0','o','Kaç tuşa bastığın. İçeriği de okunabilir.');addEventListener('keydown',()=>kr.set(++ky));
+let sw=0;const sr=add('live','Sekme değiştirme','0 kez','o','Başka sekmeye geçtiğin an siteler bunu bilir.');document.addEventListener('visibilitychange',()=>{if(document.hidden)sr.set(++sw+' kez')});
+const t0=Date.now(),tr=add('live','Sayfada geçen süre','0 sn','o','Ne kadar kaldığın.');setInterval(()=>tr.set(Math.round((Date.now()-t0)/1000)+' sn'),1000);
+
+// ---- İzinle ----
+const S={granted:[]};const PN={geolocation:'Tam konum (GPS)',camera:'Kamera',microphone:'Mikrofon',notifications:'Bildirim gönderme','clipboard-read':'Panodaki metin'};
+const PW={geolocation:'Birkaç metre hassasiyetle bulunduğun yer.',camera:'Seni görüntülemek.',microphone:'Sesini dinlemek.',notifications:'Sürekli ekranına bildirim düşürmek.','clipboard-read':'Kopyaladığın şeyi okumak.'};
+for(const p in PN){const r=add('ask',PN[p],'kontrol ediliyor…','a',PW[p]);
+(n.permissions?n.permissions.query({name:p}):Promise.reject()).then(x=>{if(x.state==='granted')S.granted.push(PN[p]);r.set({granted:'Daha önce izin vermişsin',denied:'Reddetmişsin',prompt:'Henüz sorulmadı'}[x.state]||x.state)}).catch(()=>r.set('Okunamadı'))}
+const gp=add('ask','Tam konumu şimdi dene','Butona basarsan IP tahmininden çok daha net konumun görünür.','a','İzin verirsen gerçek konumun gösterilir. Kaydedilmez.');
+const gb=document.createElement('button');gb.className='go';gb.textContent='Konumumu göster';
+gb.onclick=()=>n.geolocation.getCurrentPosition(p=>gp.set(p.coords.latitude.toFixed(5)+', '+p.coords.longitude.toFixed(5)+' (±'+Math.round(p.coords.accuracy)+' m)'),e=>gp.set('İzin verilmedi'),{enableHighAccuracy:true,timeout:10000});gp.el.parentNode.insertBefore(gb,gp.el.nextSibling);
+add('ask','Hareket sensörleri','DeviceMotionEvent' in window?(typeof DeviceMotionEvent.requestPermission==='function'?'iPhone/iPad: izin sorulur':'Var, bazı cihazlarda sormadan okunur'):'Yok','a','Telefonun nasıl tutulduğu ve sallandığı.');
+add('ask','Bluetooth ve USB cihazların','Sadece sen seçersen','a','Site listeni göremez. Sen bir aygıt seçersen sadece ona erişir.');
+add('ask','Dosyaların','Sadece sen seçersen','a','Disk gezilemez. Sadece seçtiğin ya da sürüklediğin dosya okunur.');
+add('ask','Ekranın görüntüsü','Sadece sen paylaşırsan','a','Ekran paylaşımına izin verirsen ekranın görünür.');
+
+// ---- Korunanlar ----
+[['MAC adresin','Cihazının ağ kartı numarası. Sadece modeminle konuşur, web siteleri okuyamaz.'],['Wi-Fi adın','Hangi ağa bağlı olduğun siteye gitmez.'],['Seri numaran ve IMEI','Cihazının kimlik numaraları gizlidir.'],['Şifrelerin','Siteler birbirinin şifresine ulaşamaz.'],['Diğer sekmeler ve geçmişin','Sitelerin kapısı birbirinden ayrıdır, yer imlerin de görünmez.'],['Diğer uygulamaların','Bilgisayarındaki ya da telefondaki başka programlar görünmez.'],['Mesaj ve e-postaların','Başka sitelerdeki mesajlarına erişilemez.'],['Kamera görüntün','İzin vermeden hiçbir site görüntünü alamaz.']].forEach(([a,b])=>add('safe',a,'Görülemez','n',b));
+// ---- Engelleyiciler ve eklentiler ----
+const adr=add('blk','Reklam engelleyici','test ediliyor…','o','Siteler, reklam kodunun engellenip engellenmediğine bakarak engelleyici kullandığını anlar.');
+const trk=add('blk','İzleyici (takip) engelleyici','test ediliyor…','o','Analiz ve takip adreslerini engelleyip engellemediğin de ölçülür.');
+const bait=document.createElement('div');bait.className='adsbox ad-banner ads advert pub_300x250';bait.style.cssText='position:absolute;left:-999px;width:10px;height:10px';bait.textContent='.';document.body.appendChild(bait);
+const probe=u=>fetch(u,{mode:'no-cors',cache:'no-store'}).then(()=>true,()=>false);
+Promise.all([probe('https://www.gstatic.com/generate_204'),probe('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'),probe('https://www.google-analytics.com/analytics.js')]).then(([ok,a,t])=>{
+if(!ok){adr.set('Test edilemedi (internet yok ya da çok sıkı bir engelleyici)');trk.set('Test edilemedi');bait.remove();return}
+const hid=!bait.offsetHeight||getComputedStyle(bait).display==='none';
+adr.set(hid||!a?'Evet, reklamlar engelleniyor (eklenti, DNS ya da tarayıcı)':'Hayır, reklamlar engellenmiyor'+(location.protocol==='file:'?' (Sayfayı dosya olarak açtığın için engelleyici eklentiler çalışmıyor olabilir. Yerel sunucuda dene.)':''));trk.set(!t?'Evet, takip kodları engelleniyor':'Hayır, takip kodları açık');fp('ab'+(hid||!a)+!t);bait.remove()});
+const brv=add('blk','Gizlilik odaklı tarayıcı','kontrol ediliyor…','o','Brave gibi tarayıcılar kendini sitelere belli eder.');
+(async()=>{let b=false;try{b=n.brave&&await n.brave.isBrave()}catch(e){}brv.set(b?'Brave algılandı':'Algılanmadı')})();
+add('blk','Global Gizlilik Kontrolü (GPC)',n.globalPrivacyControl?'Açık':'Kapalı ya da desteklenmiyor','o','"Verilerimi satma" diyen yeni bir sinyal. Siteler bunu okuyabilir.');
+let ck='yazılamıyor';try{document.cookie='bg=1;SameSite=Lax';if(document.cookie.includes('bg=1'))ck='yazılabiliyor';document.cookie='bg=;max-age=0'}catch(e){}
+let ls='yok';try{localStorage.setItem('bg','1');localStorage.removeItem('bg');ls='var'}catch(e){}
+add('blk','Sitenin sana iz bırakabilmesi','Çerez: '+ck+' · Yerel depo: '+ls+' · IndexedDB: '+(window.indexedDB?'var':'yok'),'o','Bunlar açıksa site, seni sonraki ziyarette tanımak için iz bırakabilir.');
+const lie=(/Chrome\//.test(ua)&&!/Firefox|CriOS|FxiOS/.test(ua)&&!window.chrome&&!/iPhone|iPad/.test(ua))||(/Firefox\//.test(ua)&&!('mozInnerScreenX' in window))||(/Windows/.test(ua)&&!/Win/i.test(n.platform))||(/Macintosh/.test(ua)&&!/Mac/i.test(n.platform))||(/Android/.test(ua)&&/Win|Mac/i.test(n.platform));
+add('blk','Kimliğin sahte mi?',lie?'Uyuşmuyor, kimliğini değiştirmiş olabilirsin':'Tarayıcı kimliği gerçek özelliklerle uyuşuyor','o','Siteler, tarayıcının söylediği ile gerçekte yaptığını karşılaştırıp sahte kimliği yakalar.');
+const ex=add('blk','Tarayıcı eklentilerinin izi','taranıyor…','o','Bazı eklentiler sayfaya iz bırakır. Gerçek takipçiler yüzlerce eklentiyi tek tek yoklar; ben sadece görünür izlere baktım.');
+setTimeout(()=>{const A=[...document.documentElement.attributes,...document.body.attributes].map(a=>a.name+'='+a.value).join(' ').toLowerCase();
+const sig=[['Grammarly','data-gr-ext|grammarly'],['Dark Reader','darkreader'],['LanguageTool','data-lt-installed'],['ColorZilla','cz-shortcut'],['Bitwarden','bitwarden|bwautofill'],['LastPass','lastpass'],['1Password','data-1p|onepassword'],['Google Çeviri','translated-ltr|translated-rtl']];
+const f=sig.filter(([a,r])=>new RegExp(r).test(A)).map(x=>x[0]);if(document.querySelector('meta[name=darkreader]')&&!f.includes('Dark Reader'))f.push('Dark Reader');
+const ct=[...new Set([...document.querySelectorAll('*')].map(e=>e.tagName.toLowerCase()).filter(t=>t.includes('-')))];
+ex.set(f.length||ct.length?f.join(', ')+(ct.length?(f.length?' · ':'')+'ekstra etiketler: '+ct.join(', '):''):'Belirgin bir iz bulunamadı')},2200);
+
+// ---- Tarayıcı yetenekleri ----
+const F={'WebAssembly':'WebAssembly' in window,'WebGL2':!!document.createElement('canvas').getContext('webgl2'),'WebGPU':!!n.gpu,'Bluetooth':!!n.bluetooth,'USB':!!n.usb,'Seri port':!!n.serial,'HID':!!n.hid,'MIDI':!!n.requestMIDIAccess,'VR (WebXR)':!!n.xr,'Paylaş':!!n.share,'Parola anahtarı':!!window.PublicKeyCredential,'Ödeme':!!window.PaymentRequest,'Service Worker':!!n.serviceWorker,'Titreşim':!!n.vibrate,'Ekran açık tutma':!!n.wakeLock,'Pano':!!n.clipboard,'Bildirim':'Notification' in window,'Paylaşılan bellek':typeof SharedArrayBuffer!=='undefined','WebRTC':!!window.RTCPeerConnection,'Ekran paylaşımı':!!(n.mediaDevices&&n.mediaDevices.getDisplayMedia),'Oyun kumandası':!!n.getGamepads,'Hareket sensörü':'Accelerometer' in window};
+const fk=Object.keys(F),yes=fk.filter(k=>F[k]);fp(yes.join());
+add('cap','Desteklenen teknolojiler',yes.length+'/'+fk.length+': '+yes.join(', '),'o','Hangi yeni özellikleri desteklediğin, tarayıcının sürümünü ve türünü neredeyse kesin gösterir.');
+add('cap','Desteklemediklerin',fk.filter(k=>!F[k]).join(', ')||'Hepsini destekliyor','o','Safari ve Firefox birçok özelliği bilerek kapatır. Hangisi eksikse tarayıcın anlaşılır.');
+const v=document.createElement('video'),au2=document.createElement('audio');
+const CD={'H.264':v.canPlayType('video/mp4; codecs="avc1.42E01E"'),'HEVC':v.canPlayType('video/mp4; codecs="hvc1.1.6.L93.B0"'),'VP9':v.canPlayType('video/webm; codecs="vp9"'),'AV1':v.canPlayType('video/mp4; codecs="av01.0.05M.08"'),'AAC':au2.canPlayType('audio/mp4; codecs="mp4a.40.2"'),'Opus':au2.canPlayType('audio/ogg; codecs="opus"'),'FLAC':au2.canPlayType('audio/flac')};
+const cs=Object.keys(CD).filter(k=>CD[k]);fp(cs.join());
+add('cap','Video ve ses biçimleri',cs.join(', ')||'Hiçbiri','o','Hangi video/ses türlerini oynatabildiğin işletim sistemine göre değişir, parmak izine eklenir.');
+add('cap','Tarayıcı motoru',/Firefox\//.test(ua)?'Gecko (Firefox)':/Chrome\/|CriOS|Edg\//.test(ua)?'Blink (Chrome, Edge, Opera, Brave)':/Safari\//.test(ua)?'WebKit (Safari)':'Bilinmiyor','o','Tarayıcının çalıştığı "motor". Kendini nasıl adlandırırsa adlandırsın, motoru kolay anlaşılır.');
+const mh=hash([Math.tan(-1e300),Math.sinh(1),Math.expm1(1),Math.cosh(10),Math.atanh(.5)].join());fp(mh);
+add('cap','Matematik parmak izi',mh,'o','Tarayıcı motoru bazı hesapları çok küçük farklarla yapar. Bu fark bir imza olur.');
+add('cap','JavaScript bellek tavanı',performance.memory?Math.round(performance.memory.jsHeapSizeLimit/1048576)+' MB':'Bu tarayıcı vermiyor','o','Tarayıcının kendine ayırdığı bellek sınırı, RAM\'ine göre değişir.');
+add('cap','Bağlı oyun kumandası',n.getGamepads?[...n.getGamepads()].filter(Boolean).length+' adet':'Yok','o','Bağlı kumandalar genelde bir tuşa basınca görünür.');
+
+// ---- Ekran, dil, ayar ek bilgiler ----
+add('scr','Çalışma alanı (görev çubuğu hariç)',s.availWidth+' × '+s.availHeight,'o','Görev çubuğu veya dock boyutun çıkarılmış hali. Çubuğunun boyutu ve yeri sistemini sezdirir.');fp(s.availWidth+'x'+s.availHeight);
+add('scr','Pencere dış boyutu ve konumu',outerWidth+' × '+outerHeight+' · konum '+screenX+', '+screenY,'o','Pencerenin ekranın neresinde olduğu ve araç çubuğu kalınlığı.');
+add('scr','Renk alanı',matchMedia('(color-gamut:rec2020)').matches?'Rec.2020 (çok geniş)':matchMedia('(color-gamut:p3)').matches?'P3 (geniş)':'sRGB (standart)','o','Ekranının gösterebildiği renk çeşidi. Pahalı ekranlar bunu belli eder.');
+add('scr','Kontrast ve renk tercihi',(matchMedia('(prefers-contrast:more)').matches?'Yüksek kontrast':'Normal kontrast')+' · '+(matchMedia('(forced-colors:active)').matches?'Zorunlu renkler açık':'Zorunlu renk yok')+' · '+(matchMedia('(inverted-colors:inverted)').matches?'Renkler ters':'Renkler normal'),'o','Görme ile ilgili erişilebilirlik ayarların da okunabilir.');
+add('set','Yazı boyutu ayarın',getComputedStyle(document.documentElement).fontSize,'o','Tarayıcında yazı boyutunu değiştirdiysen bu değer standart (16px) dışına çıkar.');
+add('loc','Saat ve takvim biçimi',(new Intl.DateTimeFormat(undefined,{hour:'numeric'}).resolvedOptions().hour12?'12 saatlik':'24 saatlik')+' · takvim: '+Intl.DateTimeFormat().resolvedOptions().calendar+' · UTC'+(-new Date().getTimezoneOffset()/60>=0?'+':'')+(-new Date().getTimezoneOffset()/60),'o','Saat gösterim şeklin ve UTC farkın bölgeni ele verir.');
+const kb=add('loc','Klavye düzeni','okunuyor…','o','Harf tuşlarının nerede olduğu. Türkçe F, AZERTY ya da QWERTZ gibi düzenler anlaşılır.');
+n.keyboard&&n.keyboard.getLayoutMap?n.keyboard.getLayoutMap().then(m=>{const q=m.get('KeyQ');kb.set(q==='a'?'AZERTY (Fransızca tipi)':q==='f'?'Türkçe F klavye':m.get('KeyY')==='z'?'QWERTZ (Almanca tipi)':'QWERTY tipi (Türkçe Q, İngilizce vb.)');fp('kb'+q)}).catch(()=>kb.set('Engellendi')):kb.set('Bu tarayıcı vermiyor (Chrome ve Edge verir)');
+const fo=add('live','Bu sayfa önde mi?',document.hasFocus()?'Evet':'Hayır','o','Başka pencereye geçtiğin an siteler bunu görür.');addEventListener('focus',()=>fo.set('Evet'));addEventListener('blur',()=>fo.set('Hayır, başka yere geçtin'));
+// ---- Korkutucu ama gerçek: canlı denemeler ----
+const INP='font:inherit;width:100%;margin-top:6px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)';
+const rk1=add('risk','Fare izin kaydediliyor olabilir','Fareni sayfada gezdir ve tıkla, harita seni çizsin.','o','"Oturum kaydı" araçları fare, tıklama ve kaydırmanı videoya çevirebilir. Bu çizim sadece sende kalır.');
+const cvn=document.createElement('canvas');cvn.width=600;cvn.height=150;cvn.setAttribute('aria-label','Fare hareketi haritası');cvn.style.cssText='width:100%;height:auto;border:1px dashed var(--line);border-radius:10px;margin-top:6px;background:var(--bg)';rk1.el.after(cvn);
+const cx=cvn.getContext('2d'),cs2=getComputedStyle(document.documentElement);let lx=null,ly=null,mv=0,tk=0;
+addEventListener('pointermove',e=>{const x=e.clientX/innerWidth*600,y=e.clientY/innerHeight*150;cx.strokeStyle=cs2.getPropertyValue('--acc').trim()||'#3b4bff';cx.lineWidth=2;cx.lineCap='round';if(lx!==null){cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(x,y);cx.stroke()}lx=x;ly=y;mv++;rk1.set('Kaydedilen hareket: '+mv+' nokta · tıklama: '+tk)});
+addEventListener('pointerdown',e=>{cx.fillStyle=cs2.getPropertyValue('--o').trim()||'#e5484d';cx.beginPath();cx.arc(e.clientX/innerWidth*600,e.clientY/innerHeight*150,6,0,7);cx.fill();tk++});
+const rk2=add('risk','Yazma ritmin bir imzadır','Aşağıdaki kutuya bir cümle yaz.','o','Tuşlara basış hızın ve ritmin kişiye özgüdür. Bot koruma ve bazı güvenlik sistemleri bunu kimlik doğrulamada kullanır.');
+const ti=document.createElement('input');ti.placeholder='Buraya yaz…';ti.autocomplete='off';ti.setAttribute('aria-label','Yazma ritmi denemesi');ti.style.cssText=INP;rk2.el.after(ti);
+let kt=[],lk=0;ti.addEventListener('keydown',()=>{const t=performance.now();if(lk&&t-lk<2000)kt.push(t-lk);lk=t;if(kt.length>2){const m=kt.reduce((a,b)=>a+b)/kt.length,sd=Math.sqrt(kt.reduce((a,b)=>a+(b-m)**2,0)/kt.length);rk2.set('Tuşlar arası ortalama '+Math.round(m)+' ms · değişim ±'+Math.round(sd)+' ms · yaklaşık '+Math.round(12000/m)+' kelime/dk')}});
+const rk3=add('risk','Otomatik doldurma tuzağı','Aşağıdaki "Ad Soyad" kutusuna tıkla ve tarayıcının önerdiği kaydı seç. (Kayıtlı bilgin yoksa bir şey olmaz.)','o','Siteler görünmez kutular da koyabilir. Otomatik doldurma, sen görmeden e-posta, telefon ve adres gibi bilgileri o kutulara da yazabilir. Burada okunanlar sadece ekranında görünür.');
+const fm=document.createElement('form');fm.onsubmit=e=>e.preventDefault();
+fm.innerHTML='<input name="name" autocomplete="name" placeholder="Ad Soyad" aria-label="Ad Soyad (deneme)" style="'+INP+'"><div style="position:absolute;left:-9999px;opacity:0"><input name="email" autocomplete="email" tabindex="-1"><input name="tel" autocomplete="tel" tabindex="-1"><input name="org" autocomplete="organization" tabindex="-1"><input name="addr" autocomplete="street-address" tabindex="-1"><input name="zip" autocomplete="postal-code" tabindex="-1"></div>';
+const hk=()=>{const N={email:'E-posta',tel:'Telefon',org:'Kurum',addr:'Adres',zip:'Posta kodu'},o=[...fm.querySelectorAll('div input')].filter(i=>i.value).map(i=>N[i.name]+': '+i.value);rk3.set(o.length?'⚠️ Görünmez kutulardan okunan: '+o.join(' · '):'Henüz görünmez kutulara bir şey dolmadı.')};
+['input','change'].forEach(ev=>fm.addEventListener(ev,()=>setTimeout(hk,300)));rk3.el.after(fm);
+const rk4=add('risk','Parmak izine giren veri parçası','hesaplanıyor…','o','Çerezleri silmek bunları silmez. Aynı bilgiler her ziyarette yeniden hesaplanır ve seni tanır.');
+setInterval(()=>rk4.set(fpP.length+' parça birleşti → '+FP),2000);
+
+// ---- Kişiye özel önlem rehberi ----
+let lastFix='';
+function renderFix(){const T=x=>x.el.textContent,A=T(adr),R=T(trk),pend=x=>x==='test ediliyor…';if(pend(A)||pend(R))return;
+const adU=A.startsWith('Test'),trU=R.startsWith('Test'),adB=A.startsWith('Evet'),trB=R.startsWith('Evet'),brave=T(brv).startsWith('Brave'),ff=BR==='Firefox',saf=BR==='Safari';
+const priv=/(^|[ ,])(10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)/.test(T(rtc)),noVpn=T(vpn).startsWith('Görünmüyor'),g=S.granted;
+let sc=0;const L=[];const rec=(p,s,t,why,st)=>{sc+=p;L.push({s,t,why,st})};
+const nb=(!adB&&!adU?1:0)+(!trB&&!trU?1:0);
+if(nb)rec(nb*15,1,'Reklam ve izleyici engelleyici kullanmayı düşün','Reklamlar zararlı yazılım taşıyabilir. Takip kodları da seni siteden siteye izler.',['Tarayıcının resmi eklenti mağazasından, güvenilir bir içerik/reklam engelleyici seçebilirsin (örnek: uBlock Origin gibi açık kaynaklı olanlar)','Ya da yerleşik engelleyicisi olan bir tarayıcıyı değerlendirebilirsin (örnek: Brave)','Kurmadan önce geliştiriciyi, yorumları ve istediği izinleri kontrol et','Telefonda da yerleşik koruması olan bir tarayıcı ya da içerik engelleyici seçeneklerini araştırabilirsin']);
+if(!brave){rec(ff?12:saf?15:30,ff||saf?3:2,ff?'Firefox\'ta parmak izi korumasını sıkılaştır':saf?'Safari\'nin izleme korumasını açık tut':'Parmak izine karşı koruması olan seçenekleri araştır','Standart tarayıcılar parmak izini olduğu gibi ele verir. Bazı tarayıcılar bunu karıştırır.',ff?['Ayarlar → Gizlilik ve Güvenlik → "Sıkı" izleme korumasını seç','Gelişmiş: adres çubuğuna about:config yaz, privacy.resistFingerprinting değerini true yap (bazı siteler bozulabilir)']:saf?['Ayarlar → Gizlilik → "Gelişmiş izleme ve parmak izi korumasını" tüm gezinmelerde aç','Gizlilik Raporu\'ndan engellenen izleyicileri gör']:['Firefox (Sıkı koruma) ya da Brave (parmak izini karıştırır) dene','Mevcut tarayıcında gereksiz eklentileri kaldır, her eklenti seni biraz daha benzersiz yapar'])}
+if(!n.globalPrivacyControl)rec(5,3,'Global Gizlilik Kontrolü\'nü (GPC) aç','Sitelere "verilerimi satmayın" demenin otomatik yolu.',['Firefox: Ayarlar → Gizlilik → "Web sitelerine verilerimi satmamalarını söyle"','Brave\'de varsayılan olarak açıktır','Diğerlerinde DuckDuckGo Gizlilik Eklentisi\'ni kurabilirsin']);
+if(priv)rec(10,1,'WebRTC ile iç IP adresin sızıyor','Sitelerin göremeyeceği ev ağı adresin, video görüşme teknolojisi yüzünden okunabiliyor.',['uBlock Origin → Ayarlar → "WebRTC ile yerel IP sızmasını engelle" kutusunu işaretle','Firefox\'ta about:config → media.peerconnection.enabled = false (görüntülü görüşmeler çalışmaz)']);
+if(noVpn)rec(10,2,'IP adresini gizlemeyi düşün','Şu an IP\'n ve tahmini konumun doğrudan görünüyor.',['Güvenilir, kayıt tutmayan ücretli bir VPN kullan, ücretsiz VPN\'lerden uzak dur','VPN parmak izini gizlemez, sadece IP\'ni gizler']);
+if(g.length)rec(Math.min(15,g.length*5),1,'Bu tarayıcıda verdiğin izinleri gözden geçir','Şu izinler daha önce verilmiş: '+g.join(', ')+'. Fazla izin, kötü bir sitede büyük risktir.',['Chrome/Edge: Ayarlar → Gizlilik ve güvenlik → Site ayarları → İzinler','Firefox: Ayarlar → Gizlilik ve Güvenlik → İzinler','Tanımadığın sitelerden izni geri al']);
+rec(0,2,'Otomatik doldurmayı sınırla','Yukarıdaki tuzak denemesi gibi, görünmez kutular senin bilgilerini çalabilir.',['Tarayıcı ayarlarından adres, telefon ve kart otomatik doldurmayı kapat','Bilgileri bir şifre yöneticisinde sakla, sadece güvendiğin sitelerde elle doldur']);
+if(/Chrome|Edge|Opera/.test(BR))rec(0,2,'Üçüncü taraf çerezleri engelle','Reklam ağları seni çerezlerle siteler arasında izler.',['Ayarlar → Gizlilik ve güvenlik → Üçüncü taraf çerezler → "Engelle"']);
+rec(0,3,'Temel güvenlik alışkanlıkları','Sızıntıların çoğu zayıf şifre ve eski yazılımdan olur.',['Tarayıcını ve işletim sistemini güncel tut','Her hesap için farklı şifre kullan, bir şifre yöneticisi kur','Önemli hesaplarda iki adımlı doğrulamayı aç']);
+if(location.protocol==='file:')rec(0,3,'Testleri doğru görmek için sayfayı sunucuda aç','Dosya olarak açıldığında engelleyici ve eklenti testleri güvenilir çalışmaz.',['Klasörde terminal aç: python -m http.server 8000','Tarayıcıda http://localhost:8000 adresini aç']);
+sc=Math.min(100,sc);const lab=sc<=30?['Düşük','var(--n)']:sc<=60?['Orta','var(--a)']:['Yüksek','var(--o)'];
+const sig=sc+'|'+L.map(x=>x.t).join();if(sig===lastFix)return;lastFix=sig;
+const SV={1:'Önemli',2:'İyi olur',3:'Küçük'};
+fx.innerHTML='<h2>🛠️ Önlem rehberi</h2><p>Bu sayfada görünenlere göre sana özel hazırlandı.</p><div class="meter" role="img" aria-label="Takip edilebilirlik '+sc+' / 100"><i style="background:'+lab[1]+'"></i></div><div class="sc">Takip edilebilirlik: '+sc+'/100 · '+lab[0]+'<small>Eğitici bir tahmindir, kesin bir ölçüm değildir. Gerçek takipçiler çok daha fazlasına bakar.</small></div>'+
+L.sort((a,b)=>a.s-b.s).map((x,i)=>'<details class="fc s'+x.s+'"'+(x.s===1&&i<2?' open':'')+'><summary>'+x.t+'<small>'+SV[x.s]+'</small></summary><div class="fb"><p>'+x.why+'</p><ol>'+x.st.map(z=>'<li>'+z+'</li>').join('')+'</ol></div></details>').join('');
+requestAnimationFrame(()=>requestAnimationFrame(()=>{fx.querySelector('.meter i').style.width=sc+'%'}))}
+const fx=$('#fix');setTimeout(renderFix,3500);setTimeout(renderFix,8000);
+</script>
+</body>
+</html>
