@@ -41,7 +41,9 @@ python -m http.server 8000
 
 Tarayıcınızda http://localhost:8000 adresine gidin.
 
-⚖️ Sorumluluk Reddi
+---
+
+## ⚖️ Sorumluluk Reddi
 
 Bu araç yalnızca farkındalık ve eğitim amacıyla hazırlanmıştır; profesyonel güvenlik, hukuk veya teknik danışmanlık yerine geçmez. Gösterilen değerler tarayıcının sunduğu API'lere dayanır ve kesinlik taşımaz.
 
